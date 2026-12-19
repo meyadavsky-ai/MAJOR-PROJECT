@@ -53,7 +53,7 @@ const store = MongoStore.create({
     touchAfter: 24*3600,
 });
 
-store.on("error", () => {
+store.on("error", (err) => {
     console.log("error in mongo store session", err)
 });
 
@@ -124,5 +124,7 @@ app.use((err, req, res, next) => {
 app.listen(8080, () => {
     console.log("app is listening in port 8080")
 });
+
+
 
 
